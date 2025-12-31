@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffe Hycrech - Café Algérien</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+
+    <style>
+        :root {
+            --bean: #d19a57;
+            --forest: #1f3c2b;
+            --dark: #0b0a08;
+            --cream: #f2e7d8;
+            --amber: #f7c266;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 20% 20%, rgba(209, 154, 87, 0.08), transparent 25%),
+                        radial-gradient(circle at 80% 10%, rgba(31, 60, 43, 0.12), transparent 25%),
+                        #0b0a08;
+            color: #f7f4ef;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-blur {
+            background: rgba(10, 9, 8, 0.82);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .hero-bg {
+            background: linear-gradient(120deg, rgba(11, 10, 8, 0.85), rgba(11, 10, 8, 0.55)),
+                        url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .grain {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='2' cy='2' r='2'/%3E%3C/g%3E%3C/svg%3E");
+            mix-blend-mode: screen;
+            pointer-events: none;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(14px);
+        }
+
+        .accent-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, rgba(209, 154, 87, 0.2), rgba(247, 194, 102, 0.15));
+            border: 1px solid rgba(247, 194, 102, 0.4);
+            color: var(--cream);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, #d19a57, #f7c266);
+            color: #0b0a08;
+            padding: 14px 26px;
+            border-radius: 9999px;
+            font-weight: 700;
+            box-shadow: 0 15px 30px rgba(209, 154, 87, 0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(209, 154, 87, 0.35);
+        }
+
+        .cta-ghost {
+            padding: 14px 26px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #f7f4ef;
+            transition: all 0.25s ease;
+        }
+
+        .cta-ghost:hover {
+            border-color: rgba(209, 154, 87, 0.6);
+            color: #f7c266;
+        }
+
+        .card-neo {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-neo:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: rgba(209, 154, 87, 0.12);
+            color: var(--cream);
+            border: 1px solid rgba(209, 154, 87, 0.35);
+            font-size: 0.9rem;
+        }
+
+        .divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(247, 194, 102, 0), rgba(247, 194, 102, 0.7), rgba(247, 194, 102, 0));
+        }
+
+        .section-shell {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-shell::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 15% 20%, rgba(247, 194, 102, 0.08), transparent 35%),
+                        radial-gradient(circle at 85% 10%, rgba(31, 60, 43, 0.12), transparent 30%),
+                        radial-gradient(circle at 80% 80%, rgba(209, 154, 87, 0.08), transparent 30%);
+        }
+
+        .bean-badge {
+            position: absolute;
+            top: -16px;
+            right: -16px;
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle at 30% 30%, rgba(247, 194, 102, 0.5), rgba(209, 154, 87, 0.3));
+            border-radius: 9999px;
+            filter: blur(6px);
+        }
+
+        .animate-fadeInUp {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-fadeInUp.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .backdrop-dark {
+            background: linear-gradient(180deg, rgba(11, 10, 8, 0.9), rgba(11, 10, 8, 0.95));
+        }
+
+        .social {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #f7f4ef;
+            transition: all 0.2s ease;
+        }
+
+        .social:hover {
+            color: #0b0a08;
+            background: linear-gradient(135deg, #d19a57, #f7c266);
+            border-color: rgba(247, 194, 102, 0.7);
+            transform: translateY(-2px);
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #13110f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #d19a57, #f7c266);
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #f7c266, #d19a57);
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bean: '#d19a57',
+                        forest: '#1f3c2b',
+                        dark: '#0b0a08',
+                        cream: '#f2e7d8',
+                    },
+                    fontFamily: {
+                        playfair: ['Playfair Display', 'serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="relative min-h-screen">
+    <div class="grain"></div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 nav-blur z-50">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-bean/90 to-amber/70 flex items-center justify-center shadow-lg shadow-bean/25">
+                    <i class="fas fa-mug-hot text-dark text-xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-[0.2em] text-cream/70">Café Algérien</p>
+                    <h1 class="text-2xl font-bold text-cream">Coffe Hycrech</h1>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-cream/80 font-medium">
+                <a href="#accueil" class="hover:text-bean transition">Accueil</a>
+                <a href="#about" class="hover:text-bean transition">Notre Histoire</a>
+                <a href="#menu" class="hover:text-bean transition">Nos Spécialités</a>
+                <a href="#culture" class="hover:text-bean transition">Culture</a>
+                <a href="#contact" class="hover:text-bean transition">Contact</a>
+            </div>
+
+            <button id="mobile-menu-button" class="md:hidden text-cream text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden backdrop-dark px-4 pb-6">
+            <div class="flex flex-col gap-3 text-cream/85">
+                <a href="#accueil" class="py-2 border-b border-white/5">Accueil</a>
+                <a href="#about" class="py-2 border-b border-white/5">Notre Histoire</a>
+                <a href="#menu" class="py-2 border-b border-white/5">Nos Spécialités</a>
+                <a href="#culture" class="py-2 border-b border-white/5">Culture</a>
+                <a href="#contact" class="py-2">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="accueil" class="hero-bg pt-28 md:pt-32 pb-24 md:pb-32 relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center space-y-8 animate-fadeInUp">
+                <div class="flex justify-center">
+                    <span class="accent-pill">
+                        <i class="fas fa-mug-hot"></i>
+                        Torréfaction artisanale algérienne
+                    </span>
+                </div>
+                <h2 class="text-4xl md:text-6xl font-bold leading-tight">
+                    L'art du café algérien dans une atmosphère contemporaine
+                </h2>
+                <p class="text-lg md:text-xl text-cream/80 max-w-3xl mx-auto">
+                    Espresso sableux, parfums d'épices, et hospitalité chaleureuse. Coffe Hycrech fait dialoguer héritage et design pour une expérience unique.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a class="cta-primary" href="#menu">Découvrir nos spécialités</a>
+                    <a class="cta-ghost" href="#contact">Nous rendre visite</a>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6">
+                    <div class="glass rounded-2xl px-4 py-3 text-left">
+                        <p class="text-sm text-cream/60">Origines</p>
+                        <p class="text-xl font-semibold">Alger</p>
+                    </div>
+                    <div class="glass rounded-2xl px-4 py-3 text-left">
+                        <p class="text-sm text-cream/60">Signature</p>
+                        <p class="text-xl font-semibold">Café au sable</p>
+                    </div>
+                    <div class="glass rounded-2xl px-4 py-3 text-left">
+                        <p class="text-sm text-cream/60">Ambiance</p>
+                        <p class="text-xl font-semibold">Musique chaâbi</p>
+                    </div>
+                    <div class="glass rounded-2xl px-4 py-3 text-left">
+                        <p class="text-sm text-cream/60">Depuis</p>
+                        <p class="text-xl font-semibold">2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/80"></div>
+        <div class="absolute -left-10 top-10 w-48 h-48 rounded-full bg-amber/10 blur-3xl"></div>
+        <div class="absolute right-10 bottom-10 w-64 h-64 rounded-full bg-bean/15 blur-3xl"></div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 section-shell">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-14 space-y-4">
+                <span class="accent-pill"><i class="fas fa-leaf"></i> Notre Histoire</span>
+                <h3 class="text-3xl md:text-4xl font-bold">Une maison de café ancrée en Algérie</h3>
+                <div class="divider-line w-28 mx-auto"></div>
+                <p class="text-cream/75 max-w-3xl mx-auto">Coffe Hycrech est né du mariage entre torréfaction traditionnelle et design urbain. Chaque tasse célèbre les terroirs algériens et les gestes d'hospitalité.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="bean-badge"></div>
+                    <div class="overflow-hidden rounded-3xl shadow-2xl border border-white/5">
+                        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1400&q=80" alt="Intérieur Coffe Hycrech" class="w-full h-[380px] object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -right-4 glass rounded-2xl px-5 py-4 flex items-center gap-3 border border-white/10">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-bean to-amber flex items-center justify-center text-dark font-bold">2026</div>
+                        <div>
+                            <p class="text-cream font-semibold">Fondation</p>
+                            <p class="text-cream/60 text-sm">Alger Centre</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h4 class="text-2xl font-bold">L'essence du café algérien</h4>
+                    <p class="text-cream/75">Sélection de grains du M'Zab, torréfaction lente, infusion au sable, et épices subtiles. Nous revisitons les rites du café en leur offrant un écrin contemporain.</p>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="card-neo p-5 animate-fadeInUp">
+                            <div class="tag mb-3"><i class="fas fa-seedling"></i>Grains nobles</div>
+                            <p class="text-lg font-semibold">Sélection terroir</p>
+                            <p class="text-cream/65 text-sm">Assemblages algériens et arabica éthiopien pour une palette profonde.</p>
+                        </div>
+                        <div class="card-neo p-5 animate-fadeInUp" style="transition-delay: 0.05s;">
+                            <div class="tag mb-3"><i class="fas fa-mortar-pestle"></i>Rituel</div>
+                            <p class="text-lg font-semibold">Préparation au sable</p>
+                            <p class="text-cream/65 text-sm">Un geste ancestral pour un corps velouté et des arômes intenses.</p>
+                        </div>
+                        <div class="card-neo p-5 animate-fadeInUp" style="transition-delay: 0.1s;">
+                            <div class="tag mb-3"><i class="fas fa-heart"></i>Hospitalité</div>
+                            <p class="text-lg font-semibold">Accueil chaleureux</p>
+                            <p class="text-cream/65 text-sm">Un lieu pensé comme un salon algérien contemporain.</p>
+                        </div>
+                        <div class="card-neo p-5 animate-fadeInUp" style="transition-delay: 0.15s;">
+                            <div class="tag mb-3"><i class="fas fa-music"></i>Ambiance</div>
+                            <p class="text-lg font-semibold">Son et lumière</p>
+                            <p class="text-cream/65 text-sm">Playlist chaâbi, lumière ambrée, senteurs de cardamome.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="py-20 backdrop-dark section-shell">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex items-center justify-between flex-wrap gap-4 mb-12">
+                <div>
+                    <p class="accent-pill"><i class="fas fa-fire"></i> Nos Spécialités</p>
+                    <h3 class="text-3xl md:text-4xl font-bold mt-3">Carte café, thés et douceurs</h3>
+                </div>
+                <a href="#contact" class="cta-primary">Réserver une table</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-neo overflow-hidden animate-fadeInUp">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=1200&q=80" alt="Café traditionnel" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xl font-bold">Café traditionnel</h4>
+                            <span class="tag text-sm"><i class="fas fa-star"></i>Signature</span>
+                        </div>
+                        <p class="text-cream/70">Infusion au sable, mousse crémeuse, touche de cardamome.</p>
+                        <div class="flex items-center gap-3 text-amber">
+                            <i class="fas fa-fire"></i><span class="text-cream/70 text-sm">Torréfaction lente</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-neo overflow-hidden animate-fadeInUp" style="transition-delay: 0.05s;">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&w=1200&q=80" alt="Thé à la menthe" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xl font-bold">Thé à la menthe</h4>
+                            <span class="tag text-sm"><i class="fas fa-leaf"></i>Fraîcheur</span>
+                        </div>
+                        <p class="text-cream/70">Menthe fraîche, service cérémonial, sucre équilibré.</p>
+                        <div class="flex items-center gap-3 text-amber">
+                            <i class="fas fa-cloud-sun"></i><span class="text-cream/70 text-sm">Infusion douce</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-neo overflow-hidden animate-fadeInUp" style="transition-delay: 0.1s;">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1200&q=80" alt="Pâtisseries algériennes" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xl font-bold">Pâtisseries algériennes</h4>
+                            <span class="tag text-sm"><i class="fas fa-cookie-bite"></i>Maison</span>
+                        </div>
+                        <p class="text-cream/70">Makrout, cornes de gazelle, baklava miel de Kabylie.</p>
+                        <div class="flex items-center gap-3 text-amber">
+                            <i class="fas fa-hand-sparkles"></i><span class="text-cream/70 text-sm">Préparées chaque matin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-neo overflow-hidden animate-fadeInUp" style="transition-delay: 0.15s;">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" alt="Latte au safran" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xl font-bold">Latte au safran</h4>
+                            <span class="tag text-sm"><i class="fas fa-moon"></i>Sahara</span>
+                        </div>
+                        <p class="text-cream/70">Lait micro-moussé, sirop safran maison, crème onctueuse.</p>
+                        <div class="flex items-center gap-3 text-amber">
+                            <i class="fas fa-feather"></i><span class="text-cream/70 text-sm">Sucré délicat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-neo overflow-hidden animate-fadeInUp" style="transition-delay: 0.2s;">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80" alt="Brunch algérien" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xl font-bold">Brunch du souk</h4>
+                            <span class="tag text-sm"><i class="fas fa-sun"></i>Weekend</span>
+                        </div>
+                        <p class="text-cream/70">Msemen, amlou, olives de Jijel, salade mechouia.</p>
+                        <div class="flex items-center gap-3 text-amber">
+                            <i class="fas fa-bread-slice"></i><span class="text-cream/70 text-sm">Servi 9h - 13h</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-neo overflow-hidden animate-fadeInUp" style="transition-delay: 0.25s;">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1200&q=80" alt="Cold brew" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xl font-bold">Cold brew dattes</h4>
+                            <span class="tag text-sm"><i class="fas fa-ice-cube"></i>Frais</span>
+                        </div>
+                        <p class="text-cream/70">Extraction froide, sirop de dattes Deglet Nour, zestes d'orange.</p>
+                        <div class="flex items-center gap-3 text-amber">
+                            <i class="fas fa-snowflake"></i><span class="text-cream/70 text-sm">Sans amertume</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culture -->
+    <section id="culture" class="py-20 section-shell">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-12 space-y-3">
+                <span class="accent-pill"><i class="fas fa-star"></i> Culture Algérienne</span>
+                <h3 class="text-3xl md:text-4xl font-bold">Un salon qui respire l'Algérie</h3>
+                <p class="text-cream/75 max-w-3xl mx-auto">Entre musique chaâbi, expos d'artistes locaux et bibliothèque d'auteurs algériens, Coffe Hycrech est un lieu de rencontre et de transmission.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="space-y-5">
+                    <div class="card-neo p-5 flex items-start gap-4 animate-fadeInUp">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-amber">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold">Sessions musicales</h4>
+                            <p class="text-cream/65">Concerts intimistes de chaâbi et andalou pour accompagner vos dégustations.</p>
+                        </div>
+                    </div>
+                    <div class="card-neo p-5 flex items-start gap-4 animate-fadeInUp" style="transition-delay: 0.05s;">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-amber">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold">Galerie locale</h4>
+                            <p class="text-cream/65">Expositions tournantes d'artistes algériens contemporains.</p>
+                        </div>
+                    </div>
+                    <div class="card-neo p-5 flex items-start gap-4 animate-fadeInUp" style="transition-delay: 0.1s;">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-amber">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold">Coin lecture</h4>
+                            <p class="text-cream/65">Bibliothèque d'auteurs algériens, romans, poésie et magazines.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="overflow-hidden rounded-3xl shadow-2xl border border-white/5">
+                        <img src="https://images.unsplash.com/photo-1559561736-3c23cae1c4d2?auto=format&fit=crop&w=1400&q=80" alt="Culture algérienne" class="w-full h-[420px] object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 rounded-full overflow-hidden border-4 border-bean/60 shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1622737133809-d95047b9e673?auto=format&fit=crop&w=800&q=80" alt="Motif algérien" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 backdrop-dark section-shell">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-12 space-y-3">
+                <span class="accent-pill"><i class="fas fa-envelope"></i> Contact & Infos</span>
+                <h3 class="text-3xl md:text-4xl font-bold">Passez nous voir à Alger</h3>
+                <p class="text-cream/70 max-w-3xl mx-auto">Un café, un rendez-vous pro ou un afterwork — notre équipe vous accueille tous les jours avec le sourire.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div class="card-neo p-6 flex gap-4 items-start animate-fadeInUp">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-amber"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4 class="text-xl font-semibold">Adresse</h4>
+                            <p class="text-cream/70">123 Rue de la Culture, Alger Centre</p>
+                        </div>
+                    </div>
+                    <div class="card-neo p-6 flex gap-4 items-start animate-fadeInUp" style="transition-delay: 0.05s;">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-amber"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4 class="text-xl font-semibold">Horaires</h4>
+                            <p class="text-cream/70">Lun-Ven: 7h00 - 23h00<br>Sam-Dim: 8h00 - 00h00</p>
+                        </div>
+                    </div>
+                    <div class="card-neo p-6 flex gap-4 items-start animate-fadeInUp" style="transition-delay: 0.1s;">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-amber"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <h4 class="text-xl font-semibold">Téléphone</h4>
+                            <p class="text-cream/70">+213 123 456 789</p>
+                        </div>
+                    </div>
+                    <div class="card-neo p-6 flex gap-4 items-start animate-fadeInUp" style="transition-delay: 0.15s;">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-amber"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4 class="text-xl font-semibold">Email</h4>
+                            <p class="text-cream/70">contact@coffehycrech.dz</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 pt-2">
+                        <a class="social" href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a class="social" href="#"><i class="fab fa-instagram"></i></a>
+                        <a class="social" href="#"><i class="fab fa-tiktok"></i></a>
+                        <a class="social" href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="card-neo h-full p-0 overflow-hidden animate-fadeInUp" style="transition-delay: 0.2s;">
+                    <div class="h-56 bg-gradient-to-br from-bean/25 to-forest/25 flex items-center justify-center">
+                        <div class="text-center px-6">
+                            <div class="w-16 h-16 rounded-full bg-white/15 flex items-center justify-center mx-auto mb-4 text-amber text-2xl"><i class="fas fa-map-marked-alt"></i></div>
+                            <p class="text-lg font-semibold">Au cœur d'Alger</p>
+                            <p class="text-cream/70 text-sm">Accès facile tramway et parking Place Audin.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3 bg-dark/70">
+                        <p class="text-cream/75">Besoin d'un site complet avec commande en ligne et réservation ?</p>
+                        <div class="glass rounded-xl p-4 border border-white/10">
+                            <p class="font-semibold text-cream">Développeur : Votre Nom</p>
+                            <p class="text-cream/65 text-sm">Email : votre.email@exemple.dz | Tél : +213 XXX XXX XXX</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black/80 text-cream pt-14 pb-8 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber to-transparent"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid md:grid-cols-4 gap-10 pb-10">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-bean to-amber flex items-center justify-center text-dark"><i class="fas fa-mug-hot"></i></div>
+                        <div>
+                            <p class="text-xs tracking-[0.25em] text-cream/60 uppercase">Café</p>
+                            <p class="text-xl font-bold">Coffe Hycrech</p>
+                        </div>
+                    </div>
+                    <p class="text-cream/70">Un lieu où le café rencontre la culture algérienne. Chaque tasse raconte une histoire.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Navigation</h4>
+                    <ul class="space-y-2 text-cream/70">
+                        <li><a class="hover:text-amber" href="#accueil">Accueil</a></li>
+                        <li><a class="hover:text-amber" href="#menu">Spécialités</a></li>
+                        <li><a class="hover:text-amber" href="#culture">Culture</a></li>
+                        <li><a class="hover:text-amber" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-cream/70">
+                        <li>Brunch du weekend</li>
+                        <li>Afterwork & cocktails</li>
+                        <li>Privatisation</li>
+                        <li>Ateliers café</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-4">Réseaux</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <a class="social" href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a class="social" href="#"><i class="fab fa-instagram"></i></a>
+                        <a class="social" href="#"><i class="fab fa-tiktok"></i></a>
+                        <a class="social" href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider-line mb-4"></div>
+            <div class="flex flex-col md:flex-row items-center justify-between text-cream/60 text-sm gap-2">
+                <p>&copy; 2026 Coffe Hycrech. Conçu avec passion en Algérie.</p>
+                <p>Site vitrine conceptuel. Contactez-nous pour un projet complet.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-2xl bg-gradient-to-br from-bean to-amber text-dark shadow-lg shadow-bean/30 hover:scale-110 transition-all z-40 hidden">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('#mobile-menu a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        const backToTopButton = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', e => {
+                e.preventDefault();
+                const targetId = anchor.getAttribute('href');
+                if (!targetId || targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
+            });
+        });
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.18 });
+
+        document.querySelectorAll('.animate-fadeInUp').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
